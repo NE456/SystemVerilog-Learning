@@ -1,0 +1,67 @@
+#! /usr/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib64/ivl/system.vpi";
+:vpi_module "/usr/lib64/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib64/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib64/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib64/ivl/va_math.vpi";
+:vpi_module "/usr/lib64/ivl/v2009.vpi";
+S_0x562fe1ba1450 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x562fe1ba15e0 .scope module, "mux4_tb" "mux4_tb" 3 1;
+ .timescale 0 0;
+v0x562fe1bb42e0_0 .var "a", 3 0;
+v0x562fe1bb43c0_0 .var "b", 3 0;
+v0x562fe1bb4490_0 .var "sel", 0 0;
+v0x562fe1bb4590_0 .net "y", 3 0, L_0x562fe1bb47d0;  1 drivers
+S_0x562fe1b67550 .scope module, "dut" "mux4" 3 6, 4 1 0, S_0x562fe1ba15e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /INPUT 1 "sel";
+    .port_info 3 /OUTPUT 4 "y";
+L_0x7f26a7ea7018 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+L_0x562fe1bb4690 .functor XNOR 1, v0x562fe1bb4490_0, L_0x7f26a7ea7018, C4<0>, C4<0>;
+v0x562fe1b67730_0 .net/2u *"_ivl_0", 0 0, L_0x7f26a7ea7018;  1 drivers
+v0x562fe1bb3e10_0 .net *"_ivl_2", 0 0, L_0x562fe1bb4690;  1 drivers
+v0x562fe1bb3ed0_0 .net "a", 3 0, v0x562fe1bb42e0_0;  1 drivers
+v0x562fe1bb3f90_0 .net "b", 3 0, v0x562fe1bb43c0_0;  1 drivers
+v0x562fe1bb4070_0 .net "sel", 0 0, v0x562fe1bb4490_0;  1 drivers
+v0x562fe1bb4180_0 .net "y", 3 0, L_0x562fe1bb47d0;  alias, 1 drivers
+L_0x562fe1bb47d0 .functor MUXZ 4, v0x562fe1bb43c0_0, v0x562fe1bb42e0_0, L_0x562fe1bb4690, C4<>;
+    .scope S_0x562fe1ba15e0;
+T_0 ;
+    %vpi_call/w 3 15 "$dumpfile", "mux4.vcd" {0 0 0};
+    %vpi_call/w 3 16 "$dumpvars", 32'sb00000000000000000000000000000000 {0 0 0};
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x562fe1bb42e0_0, 0, 4;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x562fe1bb43c0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x562fe1bb4490_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x562fe1bb4490_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x562fe1bb42e0_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x562fe1bb43c0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x562fe1bb4490_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x562fe1bb4490_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 36 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "mux4_tb.sv";
+    "mux4.sv";

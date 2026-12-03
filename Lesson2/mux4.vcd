@@ -1,0 +1,52 @@
+$date
+	Thu Dec  3 13:36:27 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module mux4_tb $end
+$var wire 4 ! y [3:0] $end
+$var reg 4 " a [3:0] $end
+$var reg 4 # b [3:0] $end
+$var reg 1 $ sel $end
+$scope module dut $end
+$var wire 4 % a [3:0] $end
+$var wire 4 & b [3:0] $end
+$var wire 1 $ sel $end
+$var wire 4 ' y [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1111 '
+b1010 &
+b1111 %
+0$
+b1010 #
+b1111 "
+b1111 !
+$end
+#10
+b1010 !
+b1010 '
+1$
+#20
+b0 !
+b0 '
+0$
+b101 #
+b101 &
+b0 "
+b0 %
+#30
+b101 !
+b101 '
+1$
+#40
