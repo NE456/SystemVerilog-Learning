@@ -16,7 +16,7 @@ temp = 5'b00000;
 case(sel)
 
 3'b000 : begin
-temp = {1'b0 , a} + {1'b0 , b}; // 1'b0 , ... is for width matching
+temp = {1'b0 , a} + {1'b0 , b}; //1'b0 , ... is for width matching
 result = temp[3:0];
 carry_out = temp[4];
 
