@@ -1,4 +1,3 @@
-
 module alu_4bit_tb;
 
 logic [3:0] a, b;
